@@ -17,6 +17,10 @@ const Header: React.FC = () => {
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Clean URL by removing any hash
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
   };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -33,6 +37,9 @@ const Header: React.FC = () => {
         top: offsetPosition,
         behavior: 'smooth'
       });
+
+      // Keep URL clean without hash
+      window.history.replaceState(null, '', window.location.pathname);
     }
   };
 

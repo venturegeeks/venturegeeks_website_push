@@ -9,6 +9,13 @@ import BackgroundEffects from './components/BackgroundEffects';
 
 const App: React.FC = () => {
   useEffect(() => {
+    // Clean URL hash on initial load
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
+
+  useEffect(() => {
     // Subtle parallax effect on scroll
     const handleScroll = () => {
       const scrolled = window.scrollY;
@@ -43,8 +50,8 @@ const App: React.FC = () => {
               © {new Date().getFullYear()} VentureGeeks. All rights reserved. Built for the future of finance.
             </p>
             <div className="flex gap-6 text-zinc-400 text-sm">
-              <a href="#" className="hover:text-white transition-colors" aria-label="Privacy policy (coming soon)">Privacy</a>
-              <a href="#" className="hover:text-white transition-colors" aria-label="Terms of service (coming soon)">Terms</a>
+              <button type="button" className="hover:text-white transition-colors" aria-label="Privacy policy (coming soon)">Privacy</button>
+              <button type="button" className="hover:text-white transition-colors" aria-label="Terms of service (coming soon)">Terms</button>
             </div>
           </div>
         </footer>
